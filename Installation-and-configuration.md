@@ -1,3 +1,6 @@
+# Installation
+## Tesseract
+## OCRmyPdf
 # Configuration / Administration
 ## Manually usage
 After you have installed all dependencies and the app itself, you will have to get the OCRWorker running in a seperate process (beside your server / nginx / apache). The worker is located in the *worker* directory of the ocr app directory (*server/apps/ocr/worker*). The user of the webserver (which is running nextcliud) has to start the file *OCRWorker.php* with the *php* command like follows:
