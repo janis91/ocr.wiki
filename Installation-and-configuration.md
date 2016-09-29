@@ -7,8 +7,6 @@ After you have installed all dependencies and the app itself, you will have to g
 
 ``php OCRWorker.php``
 
-The worker and the client (your nextcloud server) are configured for the server address 127.0.0.1 port 4730 (this is the standard configuration for gearman-job-server).
-
 **Please make sure, that you start this command with the user of your webserver (the one that runs nextcloud).**
 
 *Also have in mind that you could use something like a cronjob for reinitialization after restart and `nohup` for executing still after you leave the shell or logout.*
