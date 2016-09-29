@@ -9,7 +9,9 @@ After you have installed all dependencies and the app itself, you will have to g
 
 **Please make sure, that you start this command with the user of your webserver (the one that runs nextcloud).**
 
-*Also have in mind that you could use something like a cronjob for reinitialization after restart and `nohup` for executing still after you leave the shell or logout.*
+*Also have in mind that you could use something like a cronjob for reinitialization after restart and `nohup` for executing still after you leave the shell or logout. Example:*
+
+``sudo -u www-data nohup php /var/www/nextcloud/apps/ocr/worker/OCRWorker.php >/dev/null 2>&1 &``
 
 ## Usage with Supervisor
 This is an example of a Supervisor configuration. Add it to your Supervisor configuration file (E.G. `/etc/supervisord.conf`).
