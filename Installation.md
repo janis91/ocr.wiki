@@ -1,5 +1,4 @@
-# Installation
-## Tesseract
+# Tesseract
 In order to install Tesseract (which delivers the core OCR capabilities) on Ubuntu or Debian you can just install it via apt-get:
 
 ``sudo apt-get install tesseract-ocr``
@@ -14,7 +13,7 @@ For further information look on:
 
 **Please consider that the ocrmypdf as well as the tesseract command have to be available for the webserver user.**
 
-## OCRmyPdf
+# OCRmyPdf
 For detailed process information regarding the installation look [here](https://github.com/jbarlow83/OCRmyPDF#installation).
 
 **Please consider that the ocrmypdf as well as the tesseract command have to be available for the webserver user.**
