@@ -1,3 +1,4 @@
+**Please consider: The app is and will not working with any activated encryption.**
 # Tesseract
 In order to install Tesseract (which delivers the core OCR capabilities) on Ubuntu or Debian you can just install it via apt-get:
 
