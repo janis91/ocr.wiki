@@ -35,6 +35,7 @@ This is an example of a Supervisor configuration. Add it to your Supervisor conf
     [program:myworker]
     command=php /path/to/server/apps/OCRWorker.php start --daemon=false
     numprocs=12
+    user=www-data
     autostart=true
     autorestart=true
 ````
