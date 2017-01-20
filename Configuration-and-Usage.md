@@ -32,13 +32,13 @@ After you have installed all dependencies and the app itself, you will have to g
 This is an example of a Supervisor configuration. Add it to your Supervisor configuration file (E.G. `/etc/supervisor/conf.d/ocrworker.conf`).
 
 ````
-    [program:ocrworker]
-    command=php /path/to/server/apps/OCRWorker.php start --daemon=false
-    numprocs=12
-    process_name=%(program_name)s_%(process_num)02d
-    user=www-data
-    autostart=true
-    autorestart=true
+[program:ocrworker]
+command=php **/path/to/server/**apps/ocr/worker/OCRWorker.php
+numprocs=12
+process_name=%(program_name)s_%(process_num)02d
+user=www-data
+autostart=true
+autorestart=true
 ````
 
 **Make sure, that your OCRWorker.php is executable (``chmod +x /path/to/server/apps/OCRWorker.php``).**
