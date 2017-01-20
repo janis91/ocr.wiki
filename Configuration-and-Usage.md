@@ -42,5 +42,3 @@ This is an example of a Supervisor configuration. Add it to your Supervisor conf
 ````
 
 **Make sure, that your OCRWorker.php is executable (``chmod +x /path/to/server/apps/OCRWorker.php``).**
-
-**Gearman is not longer supported and used**
