@@ -35,9 +35,12 @@ This is an example of a Supervisor configuration. Add it to your Supervisor conf
     [program:myworker]
     command=php /path/to/server/apps/OCRWorker.php start --daemon=false
     numprocs=12
+    process_name=%(program_name)s_%(process_num)02d
     user=www-data
     autostart=true
     autorestart=true
 ````
+
+**Make sure, that your OCRWorker.php is executable (``chmod +x /path/to/server/apps/OCRWorker.php``).**
 
 **Gearman is not longer supported and used**
