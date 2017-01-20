@@ -29,10 +29,10 @@ After you have installed all dependencies and the app itself, you will have to g
 ``sudo -u www-data nohup php /var/www/nextcloud/apps/ocr/worker/OCRWorker.php >/dev/null 2>&1 &``
 
 ## Usage with Supervisor
-This is an example of a Supervisor configuration. Add it to your Supervisor configuration file (E.G. `/etc/supervisord.conf`).
+This is an example of a Supervisor configuration. Add it to your Supervisor configuration file (E.G. `/etc/supervisor/conf.d/ocrworker.conf`).
 
 ````
-    [program:myworker]
+    [program:ocrworker]
     command=php /path/to/server/apps/OCRWorker.php start --daemon=false
     numprocs=12
     process_name=%(program_name)s_%(process_num)02d
