@@ -7,4 +7,4 @@ As I do not know how one has installed the ocrmypdf package (there are different
 
 _Hint: you might install it with sudo (if you have it globally available)._
 
-[Here](https://help.nextcloud.com/t/nc11-ocr-2-0-0-cant-ocr-a-pdf/7835)is an example for an issue.
+[Here](https://help.nextcloud.com/t/nc11-ocr-2-0-0-cant-ocr-a-pdf/7835) is an example for an issue.
