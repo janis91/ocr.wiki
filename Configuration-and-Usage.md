@@ -42,3 +42,25 @@ autorestart=true
 ````
 
 **Make sure, that your OCRWorker.php is executable (``chmod +x /path/to/server/apps/OCRWorker.php``).**
+
+
+## Usage with systemd
+Instead of running supervisor, [morph027](https://github.com/morph027) has added this to systemd:
+
+``/etc/systemd/system/nextcloud-ocr-worker.service``:
+
+````
+[Unit]
+Description=OCRWorker for Nextcloud OCR
+After=apache2.service
+
+[Service]
+User=www-data
+Group=www-data
+ExecStart=/usr/bin/php /var/www/nextcloud/apps/ocr/worker/OCRWorker.php
+Nice=19
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+````
