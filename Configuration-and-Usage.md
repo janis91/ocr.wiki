@@ -53,14 +53,18 @@ Instead of running supervisor, [morph027](https://github.com/morph027) has added
 [Unit]
 Description=OCRWorker for Nextcloud OCR
 After=apache2.service
+JoinsNamespaceOf=apache2.service
 
 [Service]
 User=www-data
 Group=www-data
-ExecStart=/usr/bin/php /var/www/nextcloud/apps/ocr/worker/OCRWorker.php
+ExecStart=/usr/bin/php APP_PATH/ocr/worker/OCRWorker.php
 Nice=19
+PrivateTmp=true
 Restart=always
 
 [Install]
 WantedBy=multi-user.target
 ````
+
+**Please consider:** Like @stweil stated in [this issue](https://github.com/janis91/ocr/issues/63#issue-209408113), the OCRWorker should be started by systemd like the apache service in order to work on Debian Stretch. (Thank you for figuring this out btw!)
