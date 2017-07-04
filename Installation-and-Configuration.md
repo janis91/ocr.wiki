@@ -38,7 +38,7 @@ docker network create --driver bridge isolated_ocr
 ```
 
 
-### redis
+### Redis
 
 In order to run redis inside of the custom network and still have it available for the nextcloud app run the [standard redis docker container](https://hub.docker.com/_/redis/) like that:
 
@@ -49,7 +49,7 @@ docker run --name redis --network=isolated_ocr -p 6379:6379 redis
 **Hint**: The host port is 6379 by default which of course has to be configured in the administration page of Nextcloud OCR.
 
 
-### ocr
+### OCR
 
 First prepare this step by configuring a `tempdirectory` inside of the nextcloud _config.php_ file. This is not necessary if your webserver has permissions for the default temp directory `/tmp` but it can be safer to avoid permission problems (details [here](https://docs.nextcloud.com/server/12/admin_manual/configuration_server/config_sample_php_parameters.html)).
 
