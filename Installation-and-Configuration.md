@@ -77,6 +77,8 @@ The app will not work until it was properly configured in the administration sec
     - _port_ of the redis docker container (in the standard setup described here it is `6379` like stated above).
     - _db_ of the redis docker container for the jobs to queue (in the standard setup described here it is `0`).
 
+![Administration](https://raw.githubusercontent.com/janis91/ocr/master/screenshots/sc4.png)
+
 
 ## Support more input formats
 
