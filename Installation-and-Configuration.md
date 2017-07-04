@@ -43,7 +43,7 @@ docker network create --driver bridge isolated_ocr
 In order to run redis inside of the custom network and still have it available for the nextcloud app run the [standard redis docker container](https://hub.docker.com/_/redis/) like that:
 
 ```sh
-docker run --name redis --network=isolated_ocr -p 6379:6379 redis
+docker run --name redis --network=isolated_ocr -p 6379:6379 -d redis
 ```
 
 **Hint**: The host port is 6379 by default which of course has to be configured in the administration page of Nextcloud OCR.
