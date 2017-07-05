@@ -64,6 +64,7 @@ docker run --name ocr --network=isolated_ocr -e "NODE_ENV=production" -e "REDIS_
 Configuration options and settings:
 - _network_: Link the redis container to the ocr container (make it visible/available inside the same network)
 - _v_: give access to the nextcloud data directory AND to the output directory for the results of processing (the tempdirectory configured for Nextcloud)
+- _e_: NODE_ENV="" - Configure the environment for the nodejs worker. Basically this will define things like the log level. Options: "development" and "production"
 - _e_: REDIS_HOST="" - Configure the redis hostname here. If omitted the standard is "redis" and will work inside the standard setup described here.
 - _e_: REDIS_PORT="" - Configure the redis port number here. If omitted the standard is 6379 and will work inside the standard setup described here.
 - _e_: REDIS_DB="" - Configure the redis db for the ocr jobs here. If omitted the standard is 0 and will work inside the standard setup described here.
