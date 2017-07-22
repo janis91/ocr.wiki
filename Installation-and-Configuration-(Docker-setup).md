@@ -13,7 +13,21 @@ The new OCR worker is a docker container that is self-contained (brings everythi
 - enable the app in your nextcloud
 
 
-## Build the Docker image
+## Build the Docker images
+
+### Redis
+
+In order to build the redis image that supports authentication, you have to run the following command within the **redis/** directory:
+```sh
+docker build --build-arg PASSWORD="<your custom very safe password>" -t <your username>/redis .
+```
+
+**Options**:
+- _build-arg_: PASSWORD="" - here you can specify a safe password for Redis authentication, you want to have available in your docker container later (Consider: since Redis is pretty fast an outside user can try up to 150k passwords per second against a good box. This means that you should use a very strong password otherwise it will be very easy to break). If this argument is omitted `OCR` is the password by default.
+- _t_: tag your image with a proper name (fill in your preferred name inside of the <> brackets)
+
+
+### OCR
 
 In order to build the ocr-worker docker image you have to run the following command from within the **worker/** directory:
 ```sh
@@ -21,10 +35,14 @@ docker build --build-arg LANGUAGES="tesseract-ocr-deu" -t <your username>/ocr .
 ```
 
 **Options**:
-- _build-arg_: LANGUAGES="" - here you can specify each language package you want to have available in you docker container later (Consider using the right format: tesseract-ocr-fra for example). English gets always installed. If this argument is omitted eng, deu, spa, fra are installed by default.
+- _build-arg_: LANGUAGES="" - here you can specify each language package you want to have available in your docker container later (Consider using the right format: tesseract-ocr-fra for example). English gets always installed. If this argument is omitted eng, deu, spa, fra are installed by default.
 - _t_: tag your image with a proper name (fill in your preferred name inside of the <> brackets)
 
+# Security
 
+In order to put the docker containers to a distributed cloud environment, please be aware of making your docker containers secure. By default the OCR worker as well as the redis container are not communicating with encryption. As a consequence the communication can is not secure.
+
+If you want to have the containers communicatiing over the internet you have to build up encryption by yourself. The easiest way would be to use docker swarm for that use case, as it brings the overlay network capability and is able to tak ecare of the encryption (for more details see [here](https://docs.docker.com/engine/userguide/networking/overlay-security-model/))
 
 # Configuration
 
@@ -46,10 +64,10 @@ docker network create --driver bridge isolated_ocr
 In order to run redis inside of the custom network and still have it available for the nextcloud app run the [standard redis docker container](https://hub.docker.com/_/redis/) like that:
 
 ```sh
-docker run --name redis --network=isolated_ocr -p 6379:6379 -d redis
+docker run --name redis --network=isolated_ocr -p 6379:6379 -d <your username>/redis
 ```
 
-**Hint**: The host port is 6379 by default which of course has to be configured in the administration page of Nextcloud OCR.
+**Hint**: The host port is 6379 by default which of course has to be configured in the administration page of Nextcloud OCR. Please also consider to fill in the chosen name from the build command for <your username>.
 
 
 ### OCR
@@ -80,6 +98,7 @@ The app will not work until it was properly configured in the administration sec
     - _hostname/ip_ of the redis docker container (in the standard setup described here it is `127.0.0.1` or `localhost`).
     - _port_ of the redis docker container (in the standard setup described here it is `6379` like stated above).
     - _db_ of the redis docker container for the jobs to queue (in the standard setup described here it is `0`).
+    - _password_ for the redis instance that was set while building the docker iamge (authentication).
 
 ![Administration](https://raw.githubusercontent.com/janis91/ocr/master/screenshots/sc4.png)
 
