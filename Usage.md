@@ -7,13 +7,13 @@ After installation and configuration you can start a OCR process for every suppo
 
 ![File selection](https://raw.githubusercontent.com/janis91/ocr/master/screenshots/sc1.png)
 
-A selection popup will appear, that asks for the language of the file(s).
+A selection popup will appear, that asks for the language of the file(s) and other options like for replacing the original file.
 
 The process will start and a status will be displayed on the top.
 
 ![OCR Process](https://raw.githubusercontent.com/janis91/ocr/master/screenshots/sc2.png)
 
-After processing the files are added to the same folder and are named like: `<filename>_OCR.*`
+After processing the files are added to the same folder and are named like: `<filename>.*`
 
 Another (rare) possibility is that an error occured during processing. If this happened, an entry will be added to the personal settings page's ocr section. It will show you more detail of why this error occured and you are able to delete this entry.
 
