@@ -15,7 +15,7 @@ The process will start and a status will be displayed on the top.
 
 After processing the files are added to the same folder and are named like: `<filename>.*`
 
-Another (rare) possibility is that an error occured during processing. If this happened, an entry will be added to the personal settings page's ocr section. It will show you more detail of why this error occured and you are able to delete this entry.
+Another (rare) possibility is that an error occurred during processing. If this happened, an entry will be added to the personal settings page's ocr section. It will show you more detail of why this error occurred and you are able to delete this entry.
 
 ![Personal settings OCR section](https://raw.githubusercontent.com/janis91/ocr/master/screenshots/sc3.png)
 
