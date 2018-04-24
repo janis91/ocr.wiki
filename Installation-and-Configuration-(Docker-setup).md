@@ -76,7 +76,7 @@ First prepare this step by configuring a `tempdirectory` inside of the nextcloud
 
 In order to run the docker container you have to use the docker run statement like below:
 ```sh
-docker run --name ocr --network=isolated_ocr -e "NODE_ENV=production" -e "REDIS_HOST=redis" -e "REDIS_PORT=6379" -e "REDIS_DB=0" -v /path/to/data/directory/of/nextcloud:/home/node/data:ro -v /path/to/tmp:/home/node/output -d <your username>/ocr
+docker run --name ocr --network=isolated_ocr -e "NODE_ENV=production" -e "REDIS_HOST=redis" -e "REDIS_PORT=6379" -e "REDIS_DB=0" -e "REDIS_PASSWORD=<your custom very safe password>" -v /path/to/data/directory/of/nextcloud:/home/node/data:ro -v /path/to/tmp:/home/node/output -d <your username>/ocr
 ```
 
 Configuration options and settings:
@@ -86,6 +86,7 @@ Configuration options and settings:
 - _e_: REDIS_HOST="" - Configure the redis hostname here. If omitted the standard is "redis" and will work inside the standard setup described here.
 - _e_: REDIS_PORT="" - Configure the redis port number here. If omitted the standard is 6379 and will work inside the standard setup described here.
 - _e_: REDIS_DB="" - Configure the redis db for the ocr jobs here. If omitted the standard is 0 and will work inside the standard setup described here.
+- _e_: REDIS_PASSWORD="" - Configure the redis password you set at your redis container previously.
 - _name_: name the container
 - _d_: detached mode
 
