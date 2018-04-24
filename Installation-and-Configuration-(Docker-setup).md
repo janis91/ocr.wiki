@@ -23,7 +23,7 @@ docker build --build-arg PASSWORD="<your custom very safe password>" -t <your us
 ```
 
 **Options**:
-- _build-arg_: PASSWORD="" - here you can specify a safe password for Redis authentication, you want to have available in your docker container later (Consider: since Redis is pretty fast an outside user can try up to 150k passwords per second against a good box. This means that you should use a very strong password otherwise it will be very easy to break). If this argument is omitted `OCR` is the password by default.
+- _build-arg_: PASSWORD="" - here you can specify a safe password for Redis authentication, you want to have available in your docker container later (Consider: since Redis is pretty fast an outside user can try up to 150k passwords per second against a good box. This means that you should use a very strong password otherwise it will be very easy to break). If this argument is omitted `OCR` is the password by default. If the argument is set to an empty string, no password will be set and authentication will be inactive (maybe insecure).
 - _t_: tag your image with a proper name (fill in your preferred name inside of the <> brackets)
 
 
@@ -86,7 +86,7 @@ Configuration options and settings:
 - _e_: REDIS_HOST="" - Configure the redis hostname here. If omitted the standard is "redis" and will work inside the standard setup described here.
 - _e_: REDIS_PORT="" - Configure the redis port number here. If omitted the standard is 6379 and will work inside the standard setup described here.
 - _e_: REDIS_DB="" - Configure the redis db for the ocr jobs here. If omitted the standard is 0 and will work inside the standard setup described here.
-- _e_: REDIS_PASSWORD="" - Configure the redis password you set at your redis container previously. *Please remember that, if you didn't set any password the default is "OCR" and therefore should be "OCR" here as well.*
+- _e_: REDIS_PASSWORD="" - Configure the redis password you set at your redis container previously. *Please remember that, if you didn't set any password the default is "OCR" and therefore should be "OCR" here as well. If you set an empty password, you can omit the setting completely.*
 - _name_: name the container
 - _d_: detached mode
 
