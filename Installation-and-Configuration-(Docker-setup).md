@@ -42,7 +42,7 @@ docker build --build-arg LANGUAGES="tesseract-ocr-deu" -t <your username>/ocr .
 
 In order to put the docker containers to a distributed cloud environment, please be aware of making your docker containers secure. By default the OCR worker as well as the redis container are not communicating with encryption. As a consequence the communication can is not secure.
 
-If you want to have the containers communicatiing over the internet you have to build up encryption by yourself. The easiest way would be to use docker swarm for that use case, as it brings the overlay network capability and is able to tak ecare of the encryption (for more details see [here](https://docs.docker.com/engine/userguide/networking/overlay-security-model/))
+If you want to have the containers communicating over the internet you have to build up encryption by yourself. The easiest way would be to use docker swarm for that use case, as it brings the overlay network capability and is able to take care of the encryption (for more details see [here](https://docs.docker.com/engine/userguide/networking/overlay-security-model/))
 
 # Configuration
 
@@ -86,7 +86,7 @@ Configuration options and settings:
 - _e_: REDIS_HOST="" - Configure the redis hostname here. If omitted the standard is "redis" and will work inside the standard setup described here.
 - _e_: REDIS_PORT="" - Configure the redis port number here. If omitted the standard is 6379 and will work inside the standard setup described here.
 - _e_: REDIS_DB="" - Configure the redis db for the ocr jobs here. If omitted the standard is 0 and will work inside the standard setup described here.
-- _e_: REDIS_PASSWORD="" - Configure the redis password you set at your redis container previously. *Please remember that, if you didn't set any password the default is "OCR" and therefore should be "OCR" here as well. If you set an empty password, you can omit the setting completely.*
+- _e_: REDIS_PASSWORD="" - Configure the redis password you set at your redis container previously. *Please remember that, if you didn't set any password the default is "OCR" and therefore it should be "OCR" here as well. If you set an empty password, you can omit the setting completely.*
 - _name_: name the container
 - _d_: detached mode
 
@@ -106,7 +106,7 @@ The app will not work until it was properly configured in the administration sec
 
 ## Support more input formats
 
-In order to process for example jpeg2000 images Nextcloud lags some mimetype definitions, therefore you can add them manually by creatting a file named "mimetypemapping.json" inside the config folder of nextcloud with the following content:
+In order to process for example jpeg2000 images Nextcloud lags some mimetype definitions, therefore you can add them manually by creating a file named "mimetypemapping.json" inside the config folder of nextcloud with the following content:
 ```json
 {
    "jp2":[
