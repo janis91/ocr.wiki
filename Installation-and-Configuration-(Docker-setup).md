@@ -8,7 +8,7 @@ The new OCR worker is a docker container that is self-contained (brings everythi
 
 - install [Docker](https://docs.docker.com/engine/installation/)
 - install the app via apps.nextcloud.com (or alternatively download the github release package and place the unpacked folder in the apps folder of NC)
-- build the docker image ([read more](#build-the-docker-image))
+- build the docker image ([read more](#build-the-docker-images))
 - run the docker containers ([read more](#run-and-configure-the-docker-containers))
 - enable the app in your nextcloud
 
